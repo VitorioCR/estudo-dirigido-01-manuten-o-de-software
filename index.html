@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bug Tracker — Gerencie e acompanhe issues do seu projeto de forma simples e eficiente." />
+  <title>Bug Tracker</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Estilos customizados -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-content">
+      <a href="/" class="app-logo">
+        <span class="logo-icon">🦟</span>
+        <h1>Bug<span>Tracker</span></h1>
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+    <div class="app-container">
+
+      <!-- COLUNA PRINCIPAL -->
+      <div class="main-column">
+
+        <!-- FORMULÁRIO DE NOVO ISSUE -->
+        <div class="panel">
+          <h2 class="panel-title">Registrar Novo Issue</h2>
+          <form id="issueInputForm">
+
+            <!-- Descrição (suporta Markdown) -->
+            <div class="form-group">
+              <label for="issueDescInput">
+                Descrição
+                <span class="markdown-hint">✦ Markdown suportado</span>
+              </label>
+              <textarea
+                class="form-control"
+                id="issueDescInput"
+                rows="3"
+                placeholder="Descreva o problema... Ex: **Botão** de salvar não funciona quando o campo está vazio."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <!-- Projeto -->
+              <div class="form-group">
+                <label for="issueProjectInput">Projeto</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="issueProjectInput"
+                  placeholder="Ex: Portal Web"
+                />
+              </div>
+
+              <!-- Responsável -->
+              <div class="form-group">
+                <label for="issueAssignedToInput">Responsável</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="issueAssignedToInput"
+                  placeholder="Ex: João Silva"
+                />
+              </div>
+            </div>
+
+            <!-- Severidade -->
+            <div class="form-group">
+              <label for="issueSeverityInput">Severidade</label>
+              <select class="form-control" id="issueSeverityInput">
+                <option value="Low">🟢 Baixa</option>
+                <option value="Medium" selected>🟡 Média</option>
+                <option value="High">🔴 Alta</option>
+              </select>
+            </div>
+
+            <button type="submit" id="btn-add-issue" class="btn btn-primary">
+              + Adicionar Issue
+            </button>
+          </form>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filters-panel">
+          <span class="filters-label">🔽 Filtros:</span>
+
+          <div class="filter-group">
+            <label for="filterSeverity">Severidade</label>
+            <select class="filter-control" id="filterSeverity">
+              <option value="">Todas</option>
+              <option value="High">Alta</option>
+              <option value="Medium">Média</option>
+              <option value="Low">Baixa</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterStatus">Status</label>
+            <select class="filter-control" id="filterStatus">
+              <option value="">Todos</option>
+              <option value="Open">Aberto</option>
+              <option value="Closed">Fechado</option>
+            </select>
+          </div>
+
+          <div class="filter-group filter-search">
+            <label for="filterProject">Projeto</label>
+            <input
+              type="text"
+              class="filter-control"
+              id="filterProject"
+              placeholder="Filtrar por projeto..."
+            />
+          </div>
+
+          <div class="filter-group filter-search">
+            <label for="searchInput">Busca</label>
+            <input
+              type="text"
+              class="filter-control"
+              id="searchInput"
+              placeholder="Buscar na descrição..."
+            />
+          </div>
+        </div>
+
+        <!-- LISTA DE ISSUES -->
+        <div class="section-header">
+          <h2 class="section-title">Issues</h2>
+        </div>
+        <div id="issuesList"></div>
+
+      </div><!-- /main-column -->
+
+      <!-- COLUNA LATERAL — RELATÓRIO -->
+      <aside class="side-column">
+
+        <!-- Estatísticas -->
+        <div class="report-card">
+          <h3 class="report-title">📊 Relatório</h3>
+
+          <div class="stats-grid">
+            <div class="stat-box stat-total">
+              <div class="stat-number" id="stat-total">0</div>
+              <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-box stat-open">
+              <div class="stat-number" id="stat-open">0</div>
+              <div class="stat-label">Abertos</div>
+            </div>
+            <div class="stat-box stat-closed">
+              <div class="stat-number" id="stat-closed">0</div>
+              <div class="stat-label">Fechados</div>
+            </div>
+            <div class="stat-box stat-high">
+              <div class="stat-number" id="stat-high">0</div>
+              <div class="stat-label">Alta Prioridade</div>
+            </div>
+            <div class="stat-box stat-medium">
+              <div class="stat-number" id="stat-medium">0</div>
+              <div class="stat-label">Média</div>
+            </div>
+            <div class="stat-box stat-low">
+              <div class="stat-number" id="stat-low">0</div>
+              <div class="stat-label">Baixa</div>
+            </div>
+          </div>
+
+          <!-- Progresso de resolução -->
+          <div class="progress-section">
+            <div class="progress-label">
+              <span>Progresso de resolução</span>
+              <span id="stat-pct">0%</span>
+            </div>
+            <div class="progress-bar-wrapper">
+              <div
+                class="progress-bar-fill"
+                id="progress-bar"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projetos -->
+        <div class="report-card">
+          <h3 class="report-title">📁 Projetos</h3>
+          <ul class="project-list" id="project-list">
+            <li class="no-projects">Nenhum projeto cadastrado</li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div><!-- /app-container -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <p>&copy; Bug Tracker — Depuração, Manutenção e Evolução de Software</p>
+  </footer>
+
+  <!-- Toast notifications container -->
+  <div id="toast-container"></div>
+
+  <!-- marked.js — biblioteca para renderizar Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Lógica do cliente -->
+  <script src="app.js"></script>
+
+</body>
+</html>

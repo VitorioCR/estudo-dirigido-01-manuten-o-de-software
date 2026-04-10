@@ -1,0 +1,181 @@
+<main>
+  <div class="app-container">
+
+    <!-- COLUNA PRINCIPAL -->
+    <div class="main-column">
+
+      <!-- FORMULÁRIO DE NOVO ISSUE -->
+      <div class="panel">
+        <h2 class="panel-title">Registrar Novo Issue</h2>
+        <form id="issueInputForm">
+
+          <!-- Descrição com suporte a Markdown — B6 corrigido: textarea em vez de input -->
+          <div class="form-group">
+            <label for="issueDescInput">
+              Descrição
+              <span class="markdown-hint">✦ Markdown suportado</span>
+            </label>
+            <textarea
+              class="form-control"
+              id="issueDescInput"
+              rows="3"
+              placeholder="Descreva o problema... Ex: **Botão** de salvar não funciona."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <!-- Campo Projeto — B6 corrigido: id único "issueProjectInput" -->
+            <div class="form-group">
+              <label for="issueProjectInput">Projeto</label>
+              <input
+                type="text"
+                class="form-control"
+                id="issueProjectInput"
+                placeholder="Ex: Portal Web"
+              />
+            </div>
+
+            <!-- Campo Responsável -->
+            <div class="form-group">
+              <label for="issueAssignedToInput">Responsável</label>
+              <input
+                type="text"
+                class="form-control"
+                id="issueAssignedToInput"
+                placeholder="Ex: João Silva"
+              />
+            </div>
+          </div>
+
+          <!-- Severidade -->
+          <div class="form-group">
+            <label for="issueSeverityInput">Severidade</label>
+            <select class="form-control" id="issueSeverityInput">
+              <option value="Low">🟢 Baixa</option>
+              <option value="Medium" selected>🟡 Média</option>
+              <option value="High">🔴 Alta</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btn-add-issue" class="btn btn-primary">
+            + Adicionar Issue
+          </button>
+        </form>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="filters-panel">
+        <span class="filters-label">🔽 Filtros:</span>
+
+        <div class="filter-group">
+          <label for="filterSeverity">Severidade</label>
+          <select class="filter-control" id="filterSeverity">
+            <option value="">Todas</option>
+            <option value="High">Alta</option>
+            <option value="Medium">Média</option>
+            <option value="Low">Baixa</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterStatus">Status</label>
+          <select class="filter-control" id="filterStatus">
+            <option value="">Todos</option>
+            <option value="Open">Aberto</option>
+            <option value="Closed">Fechado</option>
+          </select>
+        </div>
+
+        <div class="filter-group filter-search">
+          <label for="filterProject">Projeto</label>
+          <input
+            type="text"
+            class="filter-control"
+            id="filterProject"
+            placeholder="Filtrar por projeto..."
+          />
+        </div>
+
+        <div class="filter-group filter-search">
+          <label for="searchInput">Busca</label>
+          <input
+            type="text"
+            class="filter-control"
+            id="searchInput"
+            placeholder="Buscar na descrição..."
+          />
+        </div>
+      </div>
+
+      <!-- LISTA DE ISSUES -->
+      <div class="section-header">
+        <h2 class="section-title">Issues</h2>
+      </div>
+      <div id="issuesList"></div>
+
+    </div><!-- /main-column -->
+
+    <!-- COLUNA LATERAL — RELATÓRIO -->
+    <aside class="side-column">
+
+      <div class="report-card">
+        <h3 class="report-title">📊 Relatório</h3>
+
+        <div class="stats-grid">
+          <div class="stat-box stat-total">
+            <div class="stat-number" id="stat-total">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat-box stat-open">
+            <div class="stat-number" id="stat-open">0</div>
+            <div class="stat-label">Abertos</div>
+          </div>
+          <div class="stat-box stat-closed">
+            <div class="stat-number" id="stat-closed">0</div>
+            <div class="stat-label">Fechados</div>
+          </div>
+          <div class="stat-box stat-high">
+            <div class="stat-number" id="stat-high">0</div>
+            <div class="stat-label">Alta</div>
+          </div>
+          <div class="stat-box stat-medium">
+            <div class="stat-number" id="stat-medium">0</div>
+            <div class="stat-label">Média</div>
+          </div>
+          <div class="stat-box stat-low">
+            <div class="stat-number" id="stat-low">0</div>
+            <div class="stat-label">Baixa</div>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>Progresso de resolução</span>
+            <span id="stat-pct">0%</span>
+          </div>
+          <div class="progress-bar-wrapper">
+            <div
+              class="progress-bar-fill"
+              id="progress-bar"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <h3 class="report-title">📁 Projetos</h3>
+        <ul class="project-list" id="project-list">
+          <li class="no-projects">Nenhum projeto cadastrado</li>
+        </ul>
+      </div>
+
+    </aside>
+
+  </div><!-- /app-container -->
+</main>

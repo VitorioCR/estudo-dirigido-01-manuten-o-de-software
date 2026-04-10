@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bug Tracker — Gerencie e acompanhe issues do seu projeto de forma simples e eficiente." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <title>Bug Tracker</title>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-content">
+      <a href="/" class="app-logo">
+        <span class="logo-icon">🦟</span>
+        <h1>Bug<span>Tracker</span></h1>
+      </a>
+    </div>
+  </header>
+
+  {{{body}}}
+
+  <footer class="app-footer">
+    <p>&copy; Bug Tracker &mdash; Depuração, Manutenção e Evolução de Software</p>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <!-- marked.js para renderização de Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- JavaScript do cliente -->
+  <script src="/app.js"></script>
+
+</body>
+</html>
